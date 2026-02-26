@@ -9,5 +9,10 @@
 Debug/
 Release/
 Build/
-doomgeneric
 doomgeneric.map
+
+# My ignores
+.vscode/
+build/
+raylib/
+*.wad
