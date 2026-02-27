@@ -21,6 +21,11 @@ const int RL_KEY_BACKSPACE = KEY_BACKSPACE; // Saves 259
 #include <ctype.h>
 
 
+#define SCREEN_WIDTH  1024
+#define SCREEN_HEIGHT 768
+
+
+
 static Texture2D texture;
 static Image image;
 
@@ -30,14 +35,17 @@ static Image image;
 void DG_Init()
 {
     // Initialize Raylib window
-    InitWindow(DOOMGENERIC_RESX, DOOMGENERIC_RESX, "Doom Generic - Raylib");
-    SetTargetFPS(35); // Doom runs at 35 FPS
+    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Doom Generic - Raylib");
+    SetExitKey(KEY_NULL); // Ignore ESC to close the aplication.
+    SetTargetFPS(0); // Doomgeneric controls the ticks correctly at 35 fps.
 
     // Create an image for the framebuffer
     // Doomgeneric outputs XRGB8888 (32-bit)
     image = GenImageColor(DOOMGENERIC_RESX, DOOMGENERIC_RESY, BLACK);
     image.format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8;
     texture = LoadTextureFromImage(image);
+
+    SetTextureFilter(texture, TEXTURE_FILTER_POINT);
 }
 
 /*
